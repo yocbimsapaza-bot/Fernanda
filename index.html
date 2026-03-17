@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHL Express — Cotizador Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --y: #FFCC00;
+  --y2: #FFD700;
+  --y3: #FFF3A0;
+  --r: #D40511;
+  --r2: #AA0008;
+  --bg: #F5F0DC;
+  --bg2: #FFFDE8;
+  --bg3: #FFF9D0;
+  --card: #FFFFFF;
+  --dark: #1A1200;
+  --dark2: #2D2000;
+  --text: #1A1200;
+  --text2: #4A3800;
+  --muted: #7A6530;
+  --border: #E8D870;
+  --border2: #D4C040;
+  --red-bg: #FFF0F0;
+  --green:#16a34a;
+  --orange:#ea580c;
+  --shadow: 0 4px 24px rgba(26,18,0,0.10);
+  --shadow-lg: 0 12px 48px rgba(26,18,0,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Archivo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent, transparent 28px,
+    rgba(255,204,0,0.06) 28px, rgba(255,204,0,0.06) 30px
+  );
+  pointer-events:none; z-index:0;
+}
+
+/* ═══ HEADER ═══ */
+header {
+  background: var(--y);
+  height:72px;
+  padding:0 48px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:300;
+  border-bottom: 4px solid var(--r);
+  box-shadow: 0 4px 20px rgba(212,5,17,0.25);
+}
+
+.logo-area { display:flex; align-items:center; gap:18px; }
+
+/* CONTENEDOR DEL LOGO (MODIFICADO PARA IMAGEN FIJA) */
+/* CONTENEDOR DEL LOGO EXTRA GRANDE */
+.logo-slot {
+  width: 220px;       /* Mucho más ancho para que el logo de DHL luzca */
+  height: 65px;       /* Un poco más alto para darle aire */
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  position: relative; 
+  overflow: hidden;
+  margin-right: 5px;  /* Espacio extra antes de la línea divisora */
+}
+
+/* La imagen siempre llenará el espacio sin deformarse */
+.logo-slot img {
+  width: 100%; 
+  height: 100%; 
+  object-fit: contain; 
+  display: block; 
+}
+
+/* ELEMENTOS ELIMINADOS (YA NO SE NECESITAN) */
+.logo-slot-text, 
+.logo-slot input[type="file"],
+.logo-slot:hover {
+  display: none;
+}
+
+/* --- EL RESTO DEL HEADER SE MANTIENE IGUAL --- */
+.logo-divider { 
+  width: 2px; 
+  height: 36px; 
+  background: rgba(26,18,0,0.2); 
+  border-radius: 1px; 
+}
+
+.logo-text-block {}
+.logo-tagline { 
+  font-size: 10px; 
+  font-weight: 700; 
+  letter-spacing: 3px; 
+  text-transform: uppercase; 
+  color: var(--dark2); 
+  opacity: .7; 
+  display: block; 
+}
+.logo-subtitle { 
+  font-size: 14px; 
+  font-weight: 700; 
+  color: var(--dark); 
+  letter-spacing: .5px; 
+}
+
+.header-right { display: flex; align-items: center; gap: 12px; }
+.h-badge { 
+  background: var(--r); 
+  color: #fff; 
+  padding: 7px 18px; 
+  border-radius: 100px; 
+  font-size: 11px; 
+  font-weight: 700; 
+  letter-spacing: 1.5px; 
+  text-transform: uppercase; 
+  box-shadow: 0 2px 10px rgba(212,5,17,0.3); 
+}
+.h-nav { 
+  font-size: 12px; 
+  font-weight: 600; 
+  letter-spacing: .5px; 
+  color: var(--dark); 
+  opacity: .6; 
+}
+
+/* TC en header */
+.tc-display {
+  display:flex; flex-direction:column; align-items:flex-end;
+  background:rgba(255,255,255,0.5); border:1.5px solid rgba(212,5,17,0.2);
+  border-radius:8px; padding:4px 10px;
+}
+.tc-label { font-size:8px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--r); }
+.tc-val { font-family:'Archivo Black',sans-serif; font-size:15px; color:var(--dark); }
+
+/* ═══ HERO ═══ */
+.hero {
+  position:relative; z-index:1;
+  background: linear-gradient(135deg, var(--y) 0%, var(--y2) 40%, #FFE040 100%);
+  border-bottom: 3px solid var(--border2);
+  padding:48px 48px 44px;
+  overflow:hidden;
+}
+.hero::before { content:''; position:absolute; right:-60px; top:-40px; width:360px; height:360px; background:rgba(212,5,17,0.07); border-radius:50%; }
+.hero::after { content:''; position:absolute; right:80px; bottom:-80px; width:200px; height:200px; background:rgba(212,5,17,0.05); border-radius:50%; }
+
+.hero-inner { position:relative; z-index:1; max-width:1280px; margin:0 auto; }
+.hero-eyebrow { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--r); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.hero-eyebrow::before { content:''; display:block; width:24px; height:3px; background:var(--r); border-radius:2px; }
+.hero h1 { font-family:'Archivo Black', sans-serif; font-size:clamp(44px,6.5vw,82px); line-height:.92; color:var(--dark); margin-bottom:14px; letter-spacing:-1px; }
+.hero h1 .accent { color:var(--r); }
+.hero-desc { font-size:15px; font-weight:400; color:var(--dark2); opacity:.75; letter-spacing:.3px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.hero-stat { display:flex; align-items:center; gap:6px; background:rgba(255,255,255,0.5); padding:5px 12px; border-radius:100px; font-size:12px; font-weight:700; color:var(--dark); border:1px solid rgba(26,18,0,0.1); }
+
+/* ═══ LAYOUT ═══ */
+.layout {
+  position:relative; z-index:1;
+  max-width:1280px; margin:0 auto;
+  padding:32px 48px 80px;
+  display:grid;
+  grid-template-columns:1fr 400px;
+  gap:24px;
+  align-items:start;
+}
+
+/* ═══ CARDS ═══ */
+.fcard { background:var(--card); border:2px solid var(--border); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); }
+.csec { padding:28px 32px; border-bottom:2px solid var(--bg3); }
+.csec:last-child { border-bottom:none; }
+.sec-label { font-family:'Archivo Black', sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--r); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+.sec-label::before { content:''; width:16px; height:16px; background:var(--y); border-radius:3px; flex-shrink:0; border:2px solid var(--r); }
+
+/* ═══ COUNTRY SELECTOR ═══ */
+.cs-wrap { position:relative; }
+.cs-selected { display:flex; align-items:center; gap:12px; background:var(--bg2); border:2px solid var(--border2); border-radius:12px; padding:13px 18px; cursor:pointer; user-select:none; transition:all .2s; }
+.cs-selected:hover { border-color:var(--r); box-shadow:0 0 0 3px rgba(212,5,17,0.08); }
+.cs-placeholder { font-size:14px; color:var(--muted); font-weight:500; }
+.cs-country-name { font-size:14px; font-weight:700; color:var(--r); }
+.cs-chevron { margin-left:auto; color:var(--muted); font-size:12px; transition:transform .2s; }
+.cs-chevron.open { transform:rotate(180deg); }
+.cs-flag-img { width:28px; height:19px; border-radius:3px; object-fit:cover; flex-shrink:0; }
+.cs-flag-emoji { font-size:22px; flex-shrink:0; }
+.cs-dropdown { position:absolute; top:calc(100% + 8px); left:0; right:0; background:var(--card); border:2px solid var(--border2); border-radius:14px; z-index:100; display:none; box-shadow:var(--shadow-lg); overflow:hidden; }
+.cs-dropdown.open { display:block; animation:dropIn .18s ease; }
+@keyframes dropIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.cs-search-box { padding:12px 14px; background:var(--bg3); border-bottom:2px solid var(--border); position:relative; }
+.cs-search-input { width:100%; background:var(--card); border:2px solid var(--border2); border-radius:8px; padding:10px 14px 10px 38px; font-family:'Archivo', sans-serif; font-size:13px; color:var(--text); transition:border-color .2s; }
+.cs-search-input:focus { outline:none; border-color:var(--r); }
+.cs-search-input::placeholder { color:var(--muted); }
+.cs-search-icon { position:absolute; left:24px; top:50%; transform:translateY(-50%); font-size:15px; }
+.cs-list { max-height:300px; overflow-y:auto; }
+.cs-list::-webkit-scrollbar { width:5px; }
+.cs-list::-webkit-scrollbar-track { background:var(--bg3); }
+.cs-list::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+.cs-item { display:flex; align-items:center; gap:11px; padding:10px 16px; cursor:pointer; border-bottom:1px solid var(--bg3); transition:background .12s; font-size:13px; }
+.cs-item:hover { background:var(--bg3); }
+.cs-item.active { background:var(--y3); }
+.cs-item:last-child { border-bottom:none; }
+.cs-item-name { font-weight:500; color:var(--text); flex:1; }
+.cs-item-zone { font-size:10px; color:var(--muted); font-weight:700; letter-spacing:1px; background:var(--bg3); padding:2px 6px; border-radius:4px; }
+.cs-loading { padding:32px; text-align:center; color:var(--muted); font-size:13px; }
+.spinner { display:inline-block; width:22px; height:22px; border:3px solid var(--border2); border-top-color:var(--r); border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; margin-right:8px; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.cs-error-msg { padding:16px 18px; background:var(--red-bg); border:2px solid #ffb0b0; border-radius:10px; font-size:13px; color:var(--r); font-weight:500; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.retry-btn { background:var(--r); color:#fff; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:700; margin-left:auto; }
+.retry-btn:hover { background:var(--r2); }
+
+/* ═══ FORM FIELDS ═══ */
+.fgrid { display:grid; gap:14px; margin-bottom:14px; }
+.fgrid-2 { grid-template-columns:1fr 1fr; }
+.fgrid-1 { grid-template-columns:1fr; }
+.field { display:flex; flex-direction:column; gap:6px; }
+label { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+input[type="number"] { background:var(--bg2); border:2px solid var(--border2); border-radius:10px; padding:11px 14px; font-family:'Archivo', sans-serif; font-size:14px; font-weight:500; color:var(--text); width:100%; transition:all .2s; }
+input[type="number"]:focus { outline:none; border-color:var(--r); box-shadow:0 0 0 3px rgba(212,5,17,0.10); background:var(--card); }
+input[type="number"]::-webkit-inner-spin-button { opacity:.3; }
+input[readonly] { opacity:.5; cursor:default !important; }
+.hint { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* ═══ BOX PRESETS ═══ */
+.box-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:8px; }
+.bpreset { background:var(--bg2); border:2px solid var(--border2); border-radius:12px; padding:10px 6px; text-align:center; cursor:pointer; transition:all .2s; }
+.bpreset:hover { border-color:var(--r); transform:translateY(-1px); }
+.bpreset.active { border-color:var(--r); background:var(--y3); box-shadow:0 4px 12px rgba(212,5,17,0.12); }
+.bicon { display:flex; align-items:center; justify-content:center; margin-bottom:5px; height:38px; }
+.bname { font-size:10px; font-weight:800; display:block; color:var(--text); }
+.bdims { font-size:8px; color:var(--muted); margin-top:1px; display:block; }
+.bmax  { font-size:8px; color:var(--r); margin-top:1px; display:block; font-weight:700; }
+
+/* ═══ SEGURO CHECKBOX ═══ */
+.seguro-wrap {
+  display:flex; align-items:center; gap:12px;
+  background:var(--red-bg); border:2px solid #ffcaca;
+  border-radius:12px; padding:14px 18px;
+  cursor:pointer; transition:all .2s;
+}
+.seguro-wrap:hover { border-color:var(--r); }
+.seguro-wrap input[type="checkbox"] { width:20px; height:20px; accent-color:var(--r); cursor:pointer; flex-shrink:0; }
+.seguro-label { font-size:13px; font-weight:700; color:var(--dark); cursor:pointer; }
+.seguro-sub { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* ═══ SERVICIO BADGE (único) ═══ */
+.svc-badge {
+  display:flex; align-items:center; gap:14px;
+  background: linear-gradient(135deg, var(--y3) 0%, #fff9c0 100%);
+  border:2px solid var(--border2); border-radius:14px;
+  padding:16px 20px;
+}
+.svc-icon { font-size:28px; }
+.svc-info {}
+.svc-name { font-family:'Archivo Black',sans-serif; font-size:14px; letter-spacing:.5px; color:var(--dark); display:block; }
+.svc-days { font-size:11px; color:var(--r); font-weight:700; margin-top:3px; display:block; }
+
+/* ═══ CTA ═══ */
+.cta-wrap { background:linear-gradient(135deg, var(--y) 0%, #FFD000 100%); padding:24px 32px; }
+.cta-btn { width:100%; background:var(--r); color:#fff; border:none; border-radius:12px; padding:18px; font-family:'Archivo Black', sans-serif; font-size:18px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; transition:all .25s; position:relative; overflow:hidden; box-shadow:0 6px 24px rgba(212,5,17,0.35); }
+.cta-btn::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent); transform:translateX(-100%); transition:.6s; }
+.cta-btn:hover::before { transform:translateX(100%); }
+.cta-btn:hover { background:var(--r2); box-shadow:0 10px 32px rgba(212,5,17,0.45); transform:translateY(-1px); }
+.cta-btn:active { transform:translateY(0); }
+
+/* ═══ RIGHT PANEL ═══ */
+.rpanel { display:flex; flex-direction:column; gap:20px; position:sticky; top:88px; }
+
+/* ═══ RESTRICTIONS CARD ═══ */
+.rcard { background:var(--card); border:2px solid var(--border); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); }
+.rcard-head { background:linear-gradient(135deg, var(--r) 0%, var(--r2) 100%); padding:18px 24px; display:flex; align-items:center; gap:10px; }
+.rcard-head h3 { font-family:'Archivo Black', sans-serif; font-size:14px; letter-spacing:2px; text-transform:uppercase; color:#fff; }
+.rcard-body { padding:20px 24px; max-height:460px; overflow-y:auto; }
+.rcard-body::-webkit-scrollbar { width:4px; }
+.rcard-body::-webkit-scrollbar-thumb { background:var(--border2); border-radius:2px; }
+.no-sel { text-align:center; padding:28px 0; }
+.no-sel .nflag { font-size:48px; margin-bottom:10px; }
+.no-sel p { font-size:13px; color:var(--muted); line-height:1.6; }
+.restr-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:2px solid var(--bg3); }
+.restr-flag-img { width:40px; height:27px; border-radius:4px; object-fit:cover; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,.12); }
+.restr-country-name { font-size:14px; font-weight:800; color:var(--dark); }
+.restr-zone-info { font-size:11px; color:var(--muted); margin-top:2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.zbadge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:800; letter-spacing:1px; background:var(--y3); color:var(--dark2); border:1px solid var(--border2); }
+.zbadge.remote { background:#FFF0E8; color:var(--orange); border-color:#ffd0b0; }
+.zbadge.limited { background:#FFF0F0; color:var(--r); border-color:#ffb0b0; }
+.ritem { display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--bg3); font-size:12px; align-items:flex-start; line-height:1.6; }
+.ritem:last-child { border-bottom:none; }
+.rico { font-size:15px; flex-shrink:0; margin-top:1px; }
+.rtxt { color:var(--text2); }
+.rtxt strong { color:var(--dark); font-weight:700; }
+
+/* ═══ QUOTE CARD ═══ */
+.qcard { background:var(--card); border:2px solid var(--border); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); display:none; }
+.qcard.show { display:block; animation:fadeUp .35s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.qcard-head { background:linear-gradient(135deg, var(--y) 0%, #FFD000 100%); padding:18px 24px; border-bottom:3px solid var(--r); }
+.qcard-head-title { font-family:'Archivo Black', sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--r); margin-bottom:4px; }
+.qcard-route { font-size:13px; font-weight:600; color:var(--dark); }
+.qcard-body { padding:20px 24px; }
+.qrow { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--bg3); font-size:13px; }
+.qrow:last-child { border-bottom:none; }
+.qlbl { color:var(--muted); font-weight:500; }
+.qval { font-weight:700; color:var(--text); }
+
+/* MONEDA TOGGLE */
+.currency-toggle { display:flex; gap:0; border:2px solid var(--border2); border-radius:10px; overflow:hidden; margin-bottom:16px; }
+.cur-btn { flex:1; padding:10px 16px; font-family:'Archivo',sans-serif; font-size:13px; font-weight:700; border:none; cursor:pointer; background:var(--bg2); color:var(--muted); transition:all .2s; letter-spacing:.5px; }
+.cur-btn.active { background:var(--r); color:#fff; }
+.cur-btn:first-child { border-right:1px solid var(--border2); }
+.fx-info { display:flex; align-items:center; gap:8px; background:var(--bg3); border:1px solid var(--border2); border-radius:8px; padding:8px 12px; margin-bottom:4px; font-size:11px; color:var(--text2); font-weight:500; }
+.fx-info .fx-rate { font-weight:800; color:var(--r); margin-left:auto; }
+
+.qtotal-box { background:linear-gradient(135deg, var(--y) 0%, #FFD000 100%); border:2px solid var(--border2); border-radius:12px; padding:16px 20px; margin-top:16px; display:flex; justify-content:space-between; align-items:center; }
+.qtotal-lbl { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--dark2); }
+.qtotal-usd { font-size:10px; color:var(--muted); margin-top:2px; }
+.qtotal-val { font-family:'Archivo Black', sans-serif; font-size:36px; color:var(--r); letter-spacing:-1px; }
+.qdisclaim { font-size:10px; color:var(--muted); margin-top:12px; font-style:italic; line-height:1.65; }
+
+.pf-trigger-btn { width:100%; background:transparent; color:var(--r); border:2px solid var(--r); border-radius:10px; padding:12px; font-family:'Archivo Black', sans-serif; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; margin-top:12px; transition:all .2s; }
+.pf-trigger-btn:hover { background:var(--r); color:#fff; box-shadow:0 4px 16px rgba(212,5,17,.25); }
+
+/* ═══ DOCS CARD ═══ */
+.docs-card { background:var(--card); border:2px solid var(--border); border-radius:20px; padding:22px 24px; box-shadow:var(--shadow); display:none; }
+.docs-title { font-family:'Archivo Black', sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--dark2); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.doc-item { display:flex; align-items:flex-start; gap:9px; padding:8px 0; border-bottom:1px solid var(--bg3); font-size:12px; color:var(--text2); line-height:1.5; font-weight:500; }
+.doc-item:last-child { border-bottom:none; }
+.ddot { width:7px; height:7px; border-radius:50%; background:var(--r); flex-shrink:0; margin-top:4px; }
+
+/* ═══ MODAL PROFORMA ═══ */
+.overlay { position:fixed; inset:0; background:rgba(26,18,0,0.75); backdrop-filter:blur(8px); z-index:999; display:none; align-items:center; justify-content:center; padding:20px; }
+.overlay.open { display:flex; }
+.modal { background:#fff; border-radius:16px; width:100%; max-width:600px; max-height:88vh; overflow-y:auto; box-shadow:0 40px 100px rgba(0,0,0,.4); animation:fadeUp .3s ease; }
+.modal::-webkit-scrollbar { width:4px; }
+.modal::-webkit-scrollbar-thumb { background:#ddd; border-radius:3px; }
+.pf-head { background:linear-gradient(135deg, var(--y) 0%, #FFD000 100%); padding:18px 24px; border-bottom:3px solid var(--r); display:flex; justify-content:space-between; align-items:flex-start; }
+.pf-logo-area { display:flex; align-items:center; gap:10px; }
+.pf-logo-box { background:var(--r); padding:5px 12px; border-radius:4px; }
+.pf-logo-box span { font-family:'Archivo Black',sans-serif; font-size:22px; color:#fff; letter-spacing:2px; }
+.pf-doc-type { font-size:9px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--dark2); }
+.pf-doc-name { font-size:13px; font-weight:700; color:var(--dark); }
+.pf-right-head { text-align:right; display:flex; align-items:flex-start; gap:10px; }
+.pf-num-block {}
+.pf-num-lbl { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+.pf-num-val { font-family:'Archivo Black',sans-serif; font-size:17px; color:var(--r); letter-spacing:1px; }
+.pf-num-date { font-size:10px; color:var(--dark2); margin-top:1px; }
+.close-modal { background:none; border:none; font-size:24px; cursor:pointer; color:var(--dark2); line-height:1; padding:2px; }
+.close-modal:hover { color:var(--r); }
+.pf-body { padding:18px 24px; }
+.pf-2col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.pf-sec-title { font-size:9px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--r); margin-bottom:8px; padding-bottom:4px; border-bottom:2px solid var(--y); }
+.pf-field { margin-bottom:7px; }
+.pf-flbl { font-size:8px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#999; margin-bottom:1px; }
+.pf-fval { font-size:12px; font-weight:700; color:#111; }
+.pf-table { width:100%; border-collapse:collapse; margin-bottom:14px; }
+.pf-table th { background:#FFF9D0; padding:6px 10px; text-align:left; font-size:8px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#7A6530; border-bottom:2px solid #E8D870; }
+.pf-table td { padding:7px 10px; font-size:11px; border-bottom:1px solid #f5f5f5; }
+.pf-table tr:last-child td { border-bottom:none; }
+.pf-table tr:hover td { background:#FFFEF0; }
+.pf-total-block { background:linear-gradient(135deg, var(--y) 0%, #FFD000 100%); border:2px solid var(--border2); border-radius:10px; padding:12px 18px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; }
+.pf-total-lbl-text { font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--dark2); }
+.pf-total-note { font-size:9px; color:var(--muted); margin-top:2px; }
+.pf-total-amount { font-family:'Archivo Black',sans-serif; font-size:30px; color:var(--r); letter-spacing:-1px; }
+.pf-restr-box { background:#FFF8F8; border:1.5px solid #FFD0D0; border-radius:10px; padding:12px 16px; margin-bottom:12px; }
+.pf-restr-box.green { background:#F0FFF4; border-color:#B0EEC0; }
+.pf-restr-title { font-size:9px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--r); margin-bottom:8px; }
+.pf-restr-box.green .pf-restr-title { color:var(--green); }
+.pf-ri { font-size:10px; color:#444; margin-bottom:4px; display:flex; gap:6px; line-height:1.5; }
+.pf-disclaimer { background:#FFFBF0; border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:9px; color:var(--muted); line-height:1.65; font-style:italic; }
+.pf-footer { background:var(--y); padding:12px 24px; border-top:3px solid var(--r); display:flex; justify-content:space-between; align-items:center; }
+.pf-footer-logo { font-family:'Archivo Black',sans-serif; font-size:16px; color:var(--r); letter-spacing:2px; }
+.pf-footer-text { font-size:9px; color:var(--dark2); font-weight:600; opacity:.7; }
+.print-btn { display:block; background:var(--r); color:#fff; border:none; border-radius:8px; padding:10px 24px; margin:0 24px 20px; font-family:'Archivo Black',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; box-shadow:0 4px 16px rgba(212,5,17,.3); transition:all .2s; }
+.print-btn:hover { background:var(--r2); transform:translateY(-1px); }
+
+/* ═══ SERVICES SECTION ═══ */
+.services-section { position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:0 48px 60px; }
+.services-section-title { font-family:'Archivo Black',sans-serif; font-size:22px; color:var(--dark); margin-bottom:8px; letter-spacing:-.3px; }
+.services-section-sub { font-size:13px; color:var(--muted); margin-bottom:24px; }
+.services-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+.svc-card { background:var(--card); border:2px solid var(--border); border-radius:16px; padding:22px 18px; text-align:center; transition:all .2s; cursor:default; box-shadow:var(--shadow); }
+.svc-card:hover { border-color:var(--r); transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.svc-card-icon { font-size:36px; margin-bottom:10px; display:block; }
+.svc-card-name { font-family:'Archivo Black',sans-serif; font-size:14px; color:var(--dark); margin-bottom:5px; letter-spacing:-.2px; }
+.svc-card-desc { font-size:11px; color:var(--muted); line-height:1.5; }
+.svc-card-badge { display:inline-block; background:var(--y3); border:1px solid var(--border2); color:var(--dark2); padding:2px 8px; border-radius:100px; font-size:10px; font-weight:800; letter-spacing:.5px; margin-top:8px; }
+
+/* ═══ FOOTER ═══ */
+.page-footer { background:var(--dark); color:rgba(255,255,255,.6); position:relative; z-index:1; }
+.footer-top { display:grid; grid-template-columns:1fr 1fr; gap:0; border-bottom:1px solid rgba(255,255,255,.08); }
+.footer-map-col { border-right:1px solid rgba(255,255,255,.08); }
+.footer-col-header { padding:24px 32px 16px; display:flex; align-items:center; gap:10px; }
+.footer-col-title { font-family:'Archivo Black',sans-serif; font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var(--y); }
+.map-container { width:100%; height:280px; background:#1e1e1e; overflow:hidden; }
+.footer-contact { padding:16px 32px 28px; }
+.contact-item { display:flex; align-items:flex-start; gap:10px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:12px; }
+.contact-item:last-child { border-bottom:none; }
+.contact-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+.contact-label { font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.3); display:block; margin-bottom:2px; }
+.contact-value { color:rgba(255,255,255,.75); font-weight:500; }
+.footer-bottom { padding:16px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.footer-logo { font-family:'Archivo Black',sans-serif; font-size:22px; color:var(--y); letter-spacing:2px; }
+.footer-copy { font-size:10px; color:rgba(255,255,255,.3); }
+
+@media(max-width:1000px) {
+  .layout { grid-template-columns:1fr; padding:24px 24px 60px; }
+  .rpanel { position:static; }
+  .box-grid { grid-template-columns:repeat(4,1fr); }
+  .hero { padding:36px 24px 32px; }
+  .services-section { padding:0 24px 40px; }
+}
+@media(max-width:640px) {
+  header { padding:0 18px; height:auto; min-height:64px; }
+  .h-nav { display:none; }
+  .fgrid-2 { grid-template-columns:1fr; }
+  .box-grid { grid-template-columns:repeat(2,1fr); }
+  .pf-2col { grid-template-columns:1fr; }
+  .pf-body, .pf-head { padding:20px; }
+  .services-grid { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr; }
+  .footer-map-col { border-right:none; border-bottom:1px solid rgba(255,255,255,.08); }
+}
+
+@media print {
+  header, .hero, .layout > .fcard, .layout > .rpanel > .rcard,
+  .layout > .rpanel > .qcard:not(.show), .layout > .rpanel > .docs-card,
+  .services-section, .page-footer, .cta-wrap, .pf-trigger-btn, .print-btn, .close-modal { display:none !important; }
+  .overlay { position:relative !important; display:block !important; background:none !important; backdrop-filter:none !important; padding:0 !important; }
+  .modal { max-height:none !important; box-shadow:none !important; position:relative !important; width:100% !important; }
+  body { background:white !important; }
+  body::before { display:none !important; }
+  .pf-head { background:#FFCC00 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .pf-logo-box { background:#D40511 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .pf-total-block { background:linear-gradient(135deg,#FFCC00 0%,#FFD000 100%) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="logo-area">
+    <div class="logo-slot">
+      <img id="i" src="imagenes/logo.dhl.png" alt="DHL Logo" class="static-logo">
+    </div>
+    
+    <div class="logo-divider"></div>
+    
+    <div class="logo-text-block">
+      <span class="logo-tagline">Express</span>
+      <span class="logo-subtitle">Cotizador Internacional</span>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="tc-display">
+      <span class="tc-label">T.C. Referencial</span>
+      <span class="tc-val" id="tcHeader">S/ 3.75</span>
+    </div>
+    <span class="h-nav">220+ Países · Proforma Incluida</span>
+    <div class="h-badge">🌍 Envío Mundial</div>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Cotizador Oficial DHL Express</div>
+    <h1>ENVÍA A CUALQUIER<br><span class="accent">PAÍS DEL MUNDO</span></h1>
+    <div class="hero-desc">
+      <div class="hero-stat">🌍 250+ Destinos</div>
+      <div class="hero-stat">⚡ Cotización Inmediata</div>
+      <div class="hero-stat">📋 Restricciones por País</div>
+      <div class="hero-stat">📄 Proforma Descargable</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MAIN LAYOUT ════ -->
+<div class="layout">
+
+  <!-- ══ FORMULARIO ══ -->
+  <div class="fcard">
+
+    <!-- DESTINO -->
+    <div class="csec">
+      <div class="sec-label">País de Destino</div>
+      <div id="cSelectorWrap">
+        <div class="cs-loading"><span class="spinner"></span>Cargando países del mundo…</div>
+      </div>
+    </div>
+
+    <!-- EMPAQUE -->
+    <div class="csec">
+      <div class="sec-label">Tipo de Caja DHL</div>
+      <div class="box-grid" id="boxGrid">
+        <!-- Se genera dinámicamente -->
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:16px;font-weight:500">📐 Dimensiones se actualizan automáticamente al seleccionar la caja</div>
+
+      <div class="fgrid fgrid-2">
+        <div class="field">
+          <label>Peso Real (kg)</label>
+          <input type="number" id="wReal" value="0.5" min="0.1" max="300" step="0.1">
+          <span class="hint">Mínimo cobrable: 0.5 kg</span>
+        </div>
+        <div class="field">
+          <label>Peso Volumétrico (kg)</label>
+          <input type="number" id="wVol" readonly>
+          <span class="hint">Fórmula: L × A × H ÷ 5000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICIO (único) -->
+    <div class="csec">
+      <div class="sec-label">Servicio DHL</div>
+      <div class="svc-badge">
+        <span class="svc-icon">⚡</span>
+        <div class="svc-info">
+          <span class="svc-name">DHL Express Worldwide</span>
+          <span class="svc-days">🕐 Entrega estimada: 1–4 días hábiles</span>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:10px;padding:10px 14px;background:var(--bg3);border-radius:8px;line-height:1.6">
+        ⚠️ El tiempo exacto depende del país de destino y zona aduanera. Sujeto a disponibilidad de vuelos y despacho en aduana del destino.
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <button class="cta-btn" onclick="calcQuote()">⚡ CALCULAR MI ENVÍO AHORA</button>
+    </div>
+  </div>
+
+  <!-- ══ PANEL DERECHO ══ -->
+  <div class="rpanel">
+
+    <!-- RESTRICCIONES -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <span style="font-size:20px">🚨</span>
+        <h3>Restricciones Aduaneras</h3>
+      </div>
+      <div class="rcard-body" id="rBody">
+        <div class="no-sel">
+          <div class="nflag">🌍</div>
+          <p>Selecciona el país de destino<br>para ver las restricciones<br>aduaneras en tiempo real</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COTIZACIÓN -->
+    <div class="qcard" id="qCard">
+      <div class="qcard-head">
+        <div class="qcard-head-title">DHL EXPRESS WORLDWIDE</div>
+        <div class="qcard-route" id="qRoute">— → —</div>
+      </div>
+      <div class="qcard-body">
+        <div class="qrow"><span class="qlbl">Peso facturable</span><span class="qval" id="qW">—</span></div>
+        <div class="qrow"><span class="qlbl">Caja / Dimensiones</span><span class="qval" id="qD">—</span></div>
+        <div class="qrow"><span class="qlbl">Tiempo estimado</span><span class="qval" id="qT">—</span></div>
+        <div class="qrow"><span class="qlbl">Tarifa base</span><span class="qval" id="qB">—</span></div>
+        <div class="qrow"><span class="qlbl">Recargo combustible (22.75%)</span><span class="qval" id="qF">—</span></div>
+        <div class="qrow"><span class="qlbl">IGV 18%</span><span class="qval" id="qIgv">—</span></div>
+
+        <!-- SELECTOR MONEDA -->
+        <div style="margin-top:14px;margin-bottom:4px">
+          <div style="font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Moneda de pago</div>
+          <div class="currency-toggle">
+            <button class="cur-btn" id="btnUSD" onclick="setCurrency('USD')">🇺🇸 USD — Dólares</button>
+            <button class="cur-btn active" id="btnPEN" onclick="setCurrency('PEN')">🇵🇪 PEN — Soles</button>
+          </div>
+          <div class="fx-info" id="fxInfo">
+            <span>💱 Tipo de cambio aprox.</span>
+            <span class="fx-rate" id="fxRateDisplay">1 USD = S/ 3.75</span>
+          </div>
+        </div>
+
+        <div class="qtotal-box">
+          <div>
+            <div class="qtotal-lbl" id="qTotLbl">Total Estimado</div>
+            <div class="qtotal-usd" id="qTotSub">Soles Peruanos (S/)</div>
+          </div>
+          <div class="qtotal-val" id="qTot">S/ 0.00</div>
+        </div>
+        <div class="qtotal-box" id="qTot2Box" style="background:var(--bg2);border-color:var(--border2);margin-top:8px">
+          <div>
+            <div class="qtotal-lbl" style="color:var(--muted)" id="qTot2Lbl">También equivale a</div>
+            <div class="qtotal-usd" id="qTot2Sub">Dólares Americanos (USD)</div>
+          </div>
+          <div style="font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--text2)" id="qTot2">$0.00</div>
+        </div>
+        <p class="qdisclaim">⚠️ Estimación orientativa. Tarifa final sujeta a confirmación. El tipo de cambio es referencial (BCP/SBS). Aranceles del destino no incluidos.</p>
+        <button class="pf-trigger-btn" onclick="openPF()">📄 GENERAR PROFORMA DE ENVÍO</button>
+      </div>
+    </div>
+
+    <!-- DOCUMENTOS -->
+    <div class="docs-card" id="docsCard">
+      <div class="docs-title">📋 Documentos Requeridos</div>
+      <div id="docsList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ OTROS SERVICIOS ════ -->
+<section class="services-section">
+  <div class="services-section-title">🏪 Otros Servicios Disponibles</div>
+  <div class="services-section-sub">Además de DHL, ofrecemos una variedad de servicios en nuestra tienda</div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <span class="svc-card-icon">💸</span>
+      <div class="svc-card-name">Western Union</div>
+      <div class="svc-card-desc">Envío y recepción de dinero a nivel internacional. Rápido y seguro.</div>
+      <span class="svc-card-badge">TRANSFERENCIAS</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-card-icon">🎰</span>
+      <div class="svc-card-name">Apuesta Total</div>
+      <div class="svc-card-desc">Recarga tu cuenta y realiza apuestas deportivas y juegos.</div>
+      <span class="svc-card-badge">APUESTAS</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-card-icon">📦</span>
+      <div class="svc-card-name">Embalaje Express</div>
+      <div class="svc-card-desc">Servicio de embalaje profesional para proteger tu envío.</div>
+      <span class="svc-card-badge">EMBALAJE</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-card-icon">🖨️</span>
+      <div class="svc-card-name">Fotocopiado e Impresión</div>
+      <div class="svc-card-desc">Impresión de documentos, copias y laminados disponibles.</div>
+      <span class="svc-card-badge">IMPRESIÓN</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-card-icon">📋</span>
+      <div class="svc-card-name">[ Servicio 5 ]</div>
+      <div class="svc-card-desc">Agrega aquí tu servicio personalizado con descripción.</div>
+      <span class="svc-card-badge">PERSONALIZADO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="page-footer">
+  <div class="footer-top">
+    <div class="footer-map-col">
+      <div class="footer-col-header">
+        <span style="font-size:20px">📍</span>
+        <span class="footer-col-title">Nuestra Ubicación</span>
+      </div>
+      <div class="map-container">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.123456789!2d-77.0068573!3d-12.1216306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c7f273604171%3A0xb14b1e50ee61ebb1!2sDHL%20VILLARAN!5e0!3m2!1ses!2spe!4v1710680000000!5m2!1ses!2spe" 
+    width="100%" 
+    height="280" 
+    style="border:0;border-radius:8px" 
+    allowfullscreen 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+    </div>
+    <div>
+      <div class="footer-col-header">
+        <span style="font-size:20px">📞</span>
+        <span class="footer-col-title">Contáctanos</span>
+      </div>
+      <div class="footer-contact">
+        <div class="contact-item">
+          <span class="contact-icon">🏪</span>
+          <div>
+            <span class="contact-label">Nombre de la tienda</span>
+            <span class="contact-value">DHL Manuel Villarán (Western Union)</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <span class="contact-label">Dirección</span>
+            <span class="contact-value">Av. Manuel Villarán 722, Lima 15038, Perú</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:25px;height:25px;margin-right:10px">
+          <div>
+            <span class="contact-label">Teléfono / WhatsApp</span>
+            <span class="contact-value">
+              <a href="https://wa.me/51947820007?text=Hola,%20deseo%20cotizar%20un%20envío%20por%20DHL" target="_blank" style="text-decoration:none;color:#25D366;font-weight:bold">+51 947 820 007</a>
+            </span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🕐</span>
+          <div>
+            <span class="contact-label">Horario de atención</span>
+            <span class="contact-value">Lun–Dom: 8:00am – 7:00pm</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🔗</span>
+          <div>
+            <span class="contact-label">Nuestras Redes</span>
+            <div class="contact-value" style="display:flex;gap:10px;margin-top:5px">
+              <a href="https://facebook.com/TU_PAGINA" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="24" height="24"></a>
+              <a href="https://instagram.com/TU_USUARIO" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="24" height="24"></a>
+              <a href="https://tiktok.com/@TU_USUARIO" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" width="24" height="24"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-logo">DHL</div>
+    <div class="footer-copy">Herramienta informativa · Los precios son estimaciones y no constituyen cotización oficial · Lima, Perú</div>
+  </div>
+</footer>
+
+<!-- ════ MODAL PROFORMA ════ -->
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal">
+    <div class="pf-head">
+      <div class="pf-logo-area">
+        <div class="pf-logo-box"><span>DHL</span></div>
+        <div>
+          <div class="pf-doc-type">Express Internacional</div>
+          <div class="pf-doc-name">Proforma de Envío</div>
+        </div>
+      </div>
+      <div class="pf-right-head">
+        <div class="pf-num-block">
+          <div class="pf-num-lbl">N° Proforma</div>
+          <div class="pf-num-val" id="pfNum">—</div>
+          <div class="pf-num-date" id="pfDate">—</div>
+        </div>
+        <button class="close-modal" onclick="closePF()">×</button>
+      </div>
+    </div>
+    <div class="pf-body" id="pfBody"></div>
+    <button class="print-btn" onclick="window.print()">🖨️ IMPRIMIR / GUARDAR COMO PDF</button>
+    <div class="pf-footer">
+      <div class="pf-footer-logo">DHL</div>
+      <div class="pf-footer-text">Express Worldwide — Cotizador Internacional · Documento informativo</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   CAJAS DHL (de archivo 2)
+══════════════════════════════════════ */
+const CAJAS = [
+  { id:'C1', nombre:'Sobre',  max:0.5, l:32,   a:27,  h:1,    tipo:'sobre' },
+  { id:'C2', nombre:'Caja 2', max:1,   l:33.5, a:18,  h:8,    tipo:'caja', talla:'xs' },
+  { id:'C3', nombre:'Caja 3', max:2,   l:32,   a:33,  h:10,   tipo:'caja', talla:'s'  },
+  { id:'C4', nombre:'Caja 4', max:5,   l:33,   a:32,  h:17.5, tipo:'caja', talla:'m'  },
+  { id:'C5', nombre:'Caja 5', max:10,  l:33,   a:32,  h:34,   tipo:'caja', talla:'l'  },
+  { id:'C6', nombre:'Caja 6', max:15,  l:40,   a:36,  h:36,   tipo:'caja', talla:'xl' },
+  { id:'C7', nombre:'Caja 7', max:20,  l:47,   a:40,  h:38,   tipo:'caja', talla:'xxl'},
+  { id:'C8', nombre:'Caja 8', max:25,  l:52,   a:45,  h:41,   tipo:'caja', talla:'xxxl'},
+];
+
+/* ══════════════════════════════════════
+   TARIFAS POR ZONA (archivo 2 adaptado)
+   Zonas: 1=Sudamérica cercana, 2=EEUU/México/Canadá,
+          3=Europa, 4=Asia/Oceanía/Oriente, 5=Remoto/África
+══════════════════════════════════════ */
+const TARIFAS = {
+  0.5: { 1:73.31,  2:75.79,  3:99.57,  4:130.34, 5:171.60 },
+  1.0: { 1:81.85,  2:84.63,  3:122.90, 4:158.45, 5:212.61 },
+  2.0: { 1:99.85,  2:104.67, 3:134.74, 4:180.37, 5:260.35 },
+  5.0: { 1:114.10, 2:117.68, 3:149.51, 4:212.10, 5:309.84 },
+  10.0:{ 1:159.28, 2:162.68, 3:197.94, 4:285.89, 5:384.90 },
+  15.0:{ 1:205.15, 2:215.40, 3:255.80, 4:368.10, 5:480.20 },
+  20.0:{ 1:250.45, 2:265.30, 3:310.20, 4:450.15, 5:590.80 },
+  25.0:{ 1:295.60, 2:315.20, 3:365.40, 4:530.25, 5:695.50 },
+  30.0:{ 1:340.80, 2:365.10, 3:420.70, 4:610.40, 5:800.20 },
+};
+
+/* Mapeo de zonas RESTR → zona tarifa */
+const ZONE_MAP = {
+  0:null, // Perú (origen)
+  1:2,    // Zona 1 DHL = EEUU/MX/CA → tarifa zona 2
+  2:3,    // Zona 2 DHL = Europa/Caribe → tarifa zona 3
+  3:1,    // Zona 3 DHL = Sudamérica/Europa cercana → tarifa zona 1
+  4:4,    // Zona 4 DHL = Asia/Oriente → tarifa zona 4
+  5:5,    // Zona 5 DHL = Oceanía/África → tarifa zona 5
+};
+
+/* Tiempo por zona */
+const TIEMPOS = {
+  1:'2–3 días hábiles',
+  2:'1–2 días hábiles',
+  3:'2–3 días hábiles',
+  4:'3–4 días hábiles',
+  5:'3–4 días hábiles',
+};
+
+const FUEL = 0.2275; // 22.75%
+const IGV  = 0.18;   // 18%
+
+/* ══════════════════════════════════════
+   BASE DE DATOS DE RESTRICCIONES
+══════════════════════════════════════ */
+const RESTR = {
+  US:{z:1,r:false,restr:[{i:'📦',t:'<strong>Peso máximo:</strong> 70 kg por paquete. Perímetro total máximo 400 cm'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas de fuego, munición, efectivo >$10,000 sin declarar'},{i:'🌿',t:'<strong>USDA:</strong> Frutas, verduras frescas y plantas requieren permiso fitosanitario'},{i:'💊',t:'<strong>FDA:</strong> Medicamentos solo con receta válida. Cosméticos con ingredientes restringidos'},{i:'📋',t:'<strong>Documentos:</strong> Commercial Invoice + Packing List obligatorios'},{i:'🔋',t:'<strong>Baterías litio:</strong> Declaración especial IATA UN3480/UN3481'},{i:'🍷',t:'<strong>Alcohol:</strong> Requiere licencia TTB de importación'}],docs:['Commercial Invoice (3 copias)','Packing List','Declaración de contenido','Certificado de origen','Permiso USDA (plantas/alimentos)']},
+  CA:{z:1,r:false,restr:[{i:'📦',t:'<strong>De minimis:</strong> Libre de aranceles para valor < CAD $20 personal'},{i:'🌿',t:'<strong>CFIA:</strong> Alimentos, plantas y animales requieren permiso oficial'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas sin permiso, drogas, réplicas y falsificaciones de marca'},{i:'💊',t:'<strong>Health Canada:</strong> Medicamentos requieren autorización previa de importación'},{i:'🍷',t:'<strong>Alcohol:</strong> Controlado por provincias; requiere licencia especial'},{i:'📋',t:'<strong>BN/SIN:</strong> Número de importación CRA requerido para comercial'}],docs:['Commercial Invoice','Packing List','B3 (valor > CAD$20)','Número importador CRA','Permiso CFIA (alimentos/plantas)']},
+  MX:{z:1,r:false,restr:[{i:'📦',t:'<strong>Franquicia:</strong> Hasta USD $50 libres. Sobre $50 paga aranceles + IVA 16%'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas, explosivos, billetes, joyas sin declarar'},{i:'🥩',t:'<strong>SENASICA:</strong> Carnes, lácteos y embutidos requieren permiso especial'},{i:'🌿',t:'<strong>SADER:</strong> Plantas vivas y semillas requieren certificado fitosanitario'},{i:'📋',t:'<strong>RFC:</strong> Obligatorio del destinatario en factura. CURP para personas físicas'},{i:'💰',t:'<strong>Aduana:</strong> Envíos > USD $2,000 generan despacho comercial completo'}],docs:['Factura comercial con RFC','Packing List','Permiso SENASICA/SADER (si aplica)','Declaración de valor']},
+  GT:{z:2,r:false,restr:[{i:'💰',t:'<strong>Aranceles SAT:</strong> 0-15% según clasificación arancelaria'},{i:'🌿',t:'<strong>MAGA:</strong> Productos agropecuarios requieren certificado fitosanitario'},{i:'📋',t:'<strong>NIT:</strong> Número de Identificación Tributaria obligatorio'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas sin permiso, drogas, material pornográfico'}],docs:['Factura comercial','Packing List','NIT del destinatario','Certificado MAGA (agropecuarios)']},
+  HN:{z:2,r:false,restr:[{i:'💰',t:'<strong>ISV:</strong> 15% impuesto sobre ventas para importaciones'},{i:'🌿',t:'<strong>SENASA:</strong> Vegetales y animales requieren certificación oficial'},{i:'📋',t:'<strong>RTN:</strong> Registro Tributario Nacional requerido'}],docs:['Factura comercial','Packing List','RTN del destinatario','Permiso SENASA (si aplica)']},
+  SV:{z:2,r:false,restr:[{i:'💰',t:'<strong>Umbral libre:</strong> Envíos personales hasta USD $200 libres de IVA'},{i:'🌿',t:'<strong>MAG:</strong> Productos de origen vegetal/animal requieren certificación'},{i:'📋',t:'<strong>NIT:</strong> Obligatorio para despachos comerciales'}],docs:['Factura comercial','Packing List','NIT (comercial)','Certificado MAG']},
+  NI:{z:2,r:false,restr:[{i:'💰',t:'<strong>IVA:</strong> 15% para importaciones. Aranceles según DAI'},{i:'🌿',t:'<strong>IPSA:</strong> Alimentos y productos agropecuarios requieren permiso'},{i:'📋',t:'<strong>RUC:</strong> Registro Único del Contribuyente'}],docs:['Factura comercial','Packing List','RUC del destinatario']},
+  CR:{z:2,r:false,restr:[{i:'💰',t:'<strong>Franquicia:</strong> Hasta USD $500 libres para turistas; residentes USD $100'},{i:'🌿',t:'<strong>SENASA:</strong> Animales y vegetales requieren permiso previo'},{i:'📋',t:'<strong>Cédula:</strong> Número de cédula física o jurídica obligatorio'},{i:'💊',t:'<strong>CCSS:</strong> Medicamentos controlados requieren autorización ministerial'}],docs:['Factura comercial','Packing List','Cédula del destinatario','Permiso SENASA']},
+  PA:{z:2,r:false,restr:[{i:'💰',t:'<strong>ITBMS:</strong> 7% impuesto para importaciones. Zona Libre de Colón'},{i:'🌿',t:'<strong>MIDA:</strong> Productos agropecuarios requieren permiso'},{i:'📋',t:'<strong>RUC:</strong> Registro Único del Contribuyente'}],docs:['Factura comercial','Packing List','RUC del destinatario','Permiso MIDA']},
+  DO:{z:2,r:false,restr:[{i:'💰',t:'<strong>ITBIS:</strong> 18% impuesto + aranceles para importaciones'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas, drogas, material que atente al orden público'},{i:'🌿',t:'<strong>MEPYD:</strong> Frutas, carnes y plantas requieren permiso fitosanitario'},{i:'📋',t:'<strong>RNC/Cédula:</strong> Obligatorio del destinatario'}],docs:['Factura comercial','Packing List','RNC o Cédula','Permiso fitosanitario (si aplica)']},
+  CU:{z:3,r:true,restr:[{i:'⚠️',t:'<strong>Servicio muy limitado:</strong> DHL opera con restricciones severas hacia Cuba'},{i:'🚫',t:'<strong>Embargo EE.UU.:</strong> Productos de origen/contenido americano están prohibidos'},{i:'⏱️',t:'<strong>Aduana cubana:</strong> Demoras de 30–90 días son comunes; inspecciones frecuentes'},{i:'💰',t:'<strong>Límite:</strong> Solo envíos personales. Comercial extremadamente restringido'}],docs:['Declaración de contenido detallada','Factura comercial','Carta de donación (si aplica)']},
+  JM:{z:2,r:false,restr:[{i:'💰',t:'<strong>GCT:</strong> 15% General Consumption Tax para importaciones'},{i:'🌿',t:'<strong>PIOJ:</strong> Productos agrícolas requieren permiso Plant Quarantine'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas sin licencia, algunos alimentos procesados'}],docs:['Commercial Invoice','Packing List','TRN (Tax Registration Number)']},
+  BR:{z:3,r:false,restr:[{i:'📦',t:'<strong>Impuestos:</strong> Valor > USD $50: II 60% + IPI + ICMS + PIS/COFINS'},{i:'🚫',t:'<strong>Prohibido:</strong> Juguetes réplica armas, ciertos medicamentos, aerosoles'},{i:'🌿',t:'<strong>MAPA:</strong> Productos agropecuarios requieren licencia MAPA'},{i:'📋',t:'<strong>CPF/CNPJ:</strong> Obligatorio del destinatario en todos los envíos'},{i:'⏱️',t:'<strong>Aduana:</strong> Puede tomar 10–30 días adicionales'}],docs:['Nota Fiscal / Factura comercial','CPF o CNPJ del destinatario','Declaración de contenido','Licencias MAPA']},
+  CL:{z:3,r:false,restr:[{i:'📦',t:'<strong>Franquicia:</strong> Hasta USD $30 libre de impuestos (uso personal)'},{i:'🌿',t:'<strong>SAG:</strong> Vegetales, frutas, semillas y carnes requieren certificado SAG'},{i:'💰',t:'<strong>IVA:</strong> 19% + aranceles para importaciones > USD $30'},{i:'📋',t:'<strong>RUT:</strong> Número RUT del destinatario obligatorio en factura'},{i:'💊',t:'<strong>ISP:</strong> Medicamentos requieren registro sanitario ISP'}],docs:['Factura comercial','RUT del destinatario','Certificado SAG (si aplica)','Registro ISP (medicamentos)']},
+  AR:{z:3,r:false,restr:[{i:'📦',t:'<strong>Límite:</strong> Hasta 3 envíos/año de USD $50 libres de impuestos'},{i:'💰',t:'<strong>AFIP:</strong> Todo valor > USD $50 genera despacho aduanero completo'},{i:'⏱️',t:'<strong>Demoras:</strong> Puede tardar 30–90 días por controles AFIP'},{i:'📋',t:'<strong>CUIL/CUIT:</strong> Obligatorio del destinatario'},{i:'🌿',t:'<strong>SENASA:</strong> Productos de origen animal/vegetal requieren permiso'}],docs:['Factura comercial','CUIL/CUIT del destinatario','Declaración jurada','Habilitación AFIP (comercial)']},
+  CO:{z:3,r:false,restr:[{i:'📦',t:'<strong>De minimis:</strong> USD $200 libre de aranceles. USD 0–200 paga IVA 19%'},{i:'🌿',t:'<strong>ICA:</strong> Plantas, animales y alimentos requieren permiso ICA'},{i:'💊',t:'<strong>INVIMA:</strong> Medicamentos, cosméticos y alimentos requieren registro'},{i:'📋',t:'<strong>NIT/Cédula:</strong> Obligatorio del destinatario'},{i:'💰',t:'<strong>DIAN:</strong> Despacho electrónico obligatorio para importaciones comerciales'}],docs:['Factura comercial','NIT o Cédula del destinatario','Certificado ICA/INVIMA','Declaración de valor DIAN']},
+  VE:{z:3,r:true,restr:[{i:'⚠️',t:'<strong>Servicio limitado:</strong> DHL opera con restricciones por situación económica'},{i:'💰',t:'<strong>SENIAT:</strong> Todos los envíos sujetos a impuestos y retención aduanera'},{i:'⏱️',t:'<strong>Demoras:</strong> Aduana venezolana puede tardar semanas o meses'},{i:'📋',t:'<strong>RIF:</strong> Registro de Información Fiscal obligatorio'}],docs:['Factura comercial','RIF del destinatario','Declaración aduanera','Permiso previo SENIAT']},
+  EC:{z:3,r:false,restr:[{i:'📦',t:'<strong>Correos courier:</strong> Hasta USD $400 libres (régimen simplificado)'},{i:'🌿',t:'<strong>AGROCALIDAD:</strong> Productos de origen vegetal/animal requieren certificado'},{i:'💊',t:'<strong>ARCSA:</strong> Medicamentos y cosméticos requieren registro'},{i:'📋',t:'<strong>RUC/Cédula:</strong> Obligatorio del destinatario'}],docs:['Factura comercial','RUC o Cédula','Declaración simplificada','Certificado AGROCALIDAD']},
+  PE:{z:0,r:false,restr:[{i:'🏠',t:'<strong>País de origen:</strong> Perú es el punto de partida de los envíos en este cotizador'}],docs:['Documento de identidad remitente','RUC (si es empresa)']},
+  BO:{z:3,r:false,restr:[{i:'📦',t:'<strong>Envíos personales:</strong> Hasta USD $200 con arancel simplificado'},{i:'🌿',t:'<strong>SENASAG:</strong> Productos agroalimentarios requieren certificación'},{i:'📋',t:'<strong>NIT:</strong> Número de Identificación Tributaria'}],docs:['Factura comercial','NIT del destinatario','Certificado SENASAG (si aplica)']},
+  PY:{z:3,r:false,restr:[{i:'📦',t:'<strong>Franquicia:</strong> USD $150 libre de aranceles. Residentes USD $50'},{i:'🌿',t:'<strong>SENAVE/SENACSA:</strong> Productos agrícolas y pecuarios requieren permiso'},{i:'📋',t:'<strong>RUC:</strong> Registro Único del Contribuyente'}],docs:['Factura comercial','RUC del destinatario','Certificado SENAVE/SENACSA']},
+  UY:{z:3,r:false,restr:[{i:'📦',t:'<strong>De minimis:</strong> Hasta USD $200 libres. Sobre $200 paga IVA 22% + aranceles'},{i:'🌿',t:'<strong>MGAP:</strong> Productos agropecuarios requieren habilitación'},{i:'📋',t:'<strong>RUT/CI:</strong> Registro Único Tributario o Cédula de Identidad'},{i:'💊',t:'<strong>MSP:</strong> Medicamentos requieren autorización ministerial'}],docs:['Factura comercial','RUT o CI del destinatario','Certificado MGAP (si aplica)']},
+  ES:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>Unión Europea:</strong> Aranceles e IVA 21% para valor > €150 extracomunitario'},{i:'📦',t:'<strong>Peso máximo:</strong> 70 kg, dimensiones estándar DHL'},{i:'🍷',t:'<strong>Alcohol:</strong> Requiere licencia de importación y pago de impuestos especiales'},{i:'💊',t:'<strong>AEMPS:</strong> Medicamentos solo con prescripción médica apostillada'},{i:'📋',t:'<strong>EORI:</strong> Número EORI obligatorio para importadores comerciales'},{i:'🚫',t:'<strong>Prohibido:</strong> Drogas, armas sin licencia, falsificaciones de marca'}],docs:['Factura comercial (español/inglés)','Declaración Aduanera CN23','Número EORI (comercial)','Packing List']},
+  FR:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>UE:</strong> Aranceles + IVA 20% para importaciones > €150 de fuera de la UE'},{i:'🍷',t:'<strong>Vinos y alcoholes:</strong> Licence d\'importation + Acquit-à-caution obligatorios'},{i:'🚫',t:'<strong>Prohibido:</strong> Fármacos sin prescripción, réplicas de lujo, pirotecnia'},{i:'📋',t:'<strong>SIRET/TVA:</strong> Número fiscal obligatorio para importadores empresariales'}],docs:['Facture Commerciale','Déclaration CN23','Numéro EORI/TVA','Packing List détaillé']},
+  DE:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>UE:</strong> IVA 19% + aranceles para importaciones extra-UE > €150'},{i:'🚫',t:'<strong>Prohibido:</strong> Símbolos nazis, armas, drogas, material de propaganda ilegal'},{i:'🔋',t:'<strong>Baterías litio:</strong> Declaración especial IATA UN3480/UN3481 obligatoria'},{i:'📋',t:'<strong>EORI:</strong> Obligatorio para todos los importadores comerciales en UE'}],docs:['Handelsrechnung (alemán/inglés)','Deklaration CN22/CN23','EORI','Ursprungszeugnis (origen)']},
+  IT:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>UE:</strong> IVA 22% + aranceles para valor > €150 extracomunitario'},{i:'🍷',t:'<strong>Alimentos:</strong> Requieren certificación de inocuidad y etiquetado en italiano'},{i:'📋',t:'<strong>Partita IVA:</strong> Número fiscal obligatorio para empresas importadoras'}],docs:['Fattura Commerciale','Dichiarazione CN23','Partita IVA/Codice Fiscale','Lista d\'imballaggio']},
+  GB:{z:2,r:false,restr:[{i:'🇬🇧',t:'<strong>Post-Brexit:</strong> Aranceles e IVA 20% aplican para TODOS los envíos > £135'},{i:'📋',t:'<strong>EORI GB:</strong> Número EORI UK obligatorio para todos los comerciantes'},{i:'🥩',t:'<strong>DEFRA:</strong> Controles veterinarios estrictos para productos de origen animal'},{i:'🚫',t:'<strong>Prohibido:</strong> Ciertas especies protegidas, armas, drogas Clase A/B/C'}],docs:['Commercial Invoice','Packing List','EORI UK Number','C88 Customs Declaration','DEFRA (carnes/animales)']},
+  PT:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>UE:</strong> IVA 23% + aranceles para envíos > €150 extracomunitarios'},{i:'📋',t:'<strong>EORI/NIF:</strong> Obligatorio para despachos comerciales'}],docs:['Factura Comercial','Declaração CN23','EORI/NIF','Lista de embalagem']},
+  NL:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>UE:</strong> BTW (IVA) 21% + aranceles para importaciones > €150 fuera UE'},{i:'📋',t:'<strong>EORI:</strong> Obligatorio para todos los despachos comerciales'}],docs:['Commerciële Factuur','Paklijst','EORI/BTW nummer','CN23 douaneaangifte']},
+  BE:{z:2,r:false,restr:[{i:'🇪🇺',t:'<strong>UE:</strong> TVA/BTW 21% + aranceles > €150 para importaciones extra-UE'},{i:'📋',t:'<strong>BCE/KBO:</strong> Número de empresa belga para despachos comerciales'}],docs:['Facture commerciale / Commerciële Factuur','Packing List','Numéro TVA BE / BTW','EORI']},
+  CH:{z:2,r:false,restr:[{i:'🚫',t:'<strong>No es UE:</strong> Suiza tiene sus propias regulaciones aduaneras independientes'},{i:'💰',t:'<strong>IVA:</strong> 7.7% para importaciones'},{i:'📋',t:'<strong>UID/IDE:</strong> Número de empresa suizo obligatorio para comercial'}],docs:['Handelsrechnung / Factura comercial','Packing List','Número UID (comercial)','Zollanmeldung suiza']},
+  RU:{z:4,r:true,restr:[{i:'⚠️',t:'<strong>Sanciones 2022:</strong> DHL suspendió servicios estándar. Solo envíos humanitarios'},{i:'⏱️',t:'<strong>Demoras indefinidas:</strong> Situación geopolítica afecta gravemente todos los envíos'}],docs:['Factura comercial','Packing List','INN del destinatario','Declaración aduanera ФТС']},
+  TR:{z:3,r:false,restr:[{i:'💰',t:'<strong>KDV+ÖTV:</strong> IVA 18-20% + impuesto especial para ciertos productos'},{i:'🌿',t:'<strong>TARIM:</strong> Productos agrícolas requieren certificado fitosanitario'},{i:'📋',t:'<strong>Vergi No:</strong> Número de identificación fiscal turco'}],docs:['Ticari Fatura (factura comercial)','Ambalaj Listesi','Vergi Numarası','Fitosanitario (si aplica)']},
+  AE:{z:4,r:false,restr:[{i:'🚫',t:'<strong>Prohibido:</strong> Alcohol, pornografía, artículos contrarios a los principios islámicos'},{i:'🥩',t:'<strong>HALAL obligatorio:</strong> Carnes DEBEN ser halal con certificado oficial de sacrificio'},{i:'💊',t:'<strong>MOH:</strong> Ministerio de Salud: TODOS los medicamentos requieren autorización'},{i:'📋',t:'<strong>TRN:</strong> Tax Registration Number para envíos comerciales'},{i:'💰',t:'<strong>VAT:</strong> 5% para importaciones comerciales'}],docs:['Commercial Invoice','Packing List','Certificado halal (carnes)','Permiso MOH (medicamentos)','TRN (comercial)']},
+  SA:{z:4,r:false,restr:[{i:'🚫',t:'<strong>Prohibido:</strong> Alcohol, drogas, pornografía, artículos con simbología no islámica'},{i:'🥩',t:'<strong>HALAL obligatorio:</strong> Carnes y derivados DEBEN ser halal certificado'},{i:'💊',t:'<strong>SFDA:</strong> Saudi Food and Drug Authority regula alimentos y medicamentos'},{i:'📋',t:'<strong>VAT 15%:</strong> Para importaciones. Número de IVA saudí obligatorio'}],docs:['Commercial Invoice árabe/inglés','Packing List','Certificado halal','Autorización SFDA','Número VAT']},
+  IL:{z:3,r:false,restr:[{i:'💰',t:'<strong>VAT 17%:</strong> Para importaciones. Exento para valor < USD $75'},{i:'🚫',t:'<strong>Prohibido:</strong> Artículos de Irán/Siria, simbología nazi'},{i:'📋',t:'<strong>ת.ז./ח.פ.:</strong> Número de identidad o empresa israelí'}],docs:['Commercial Invoice','Packing List','ת.ז./ח.פ. del destinatario','Autorización MOH (medicamentos)']},
+  IN:{z:4,r:false,restr:[{i:'💰',t:'<strong>Impuestos:</strong> BCD + IGST (GST) + compensación cess = aprox. 30-40% del valor'},{i:'🚫',t:'<strong>Prohibido:</strong> Moneda, oro sin declarar, material obsceno, drones sin permiso'},{i:'💊',t:'<strong>CDSCO:</strong> Medicamentos requieren licencia de importación'},{i:'📋',t:'<strong>IEC:</strong> Importer Exporter Code obligatorio para comercial'},{i:'⏱️',t:'<strong>Aduana:</strong> Puede tomar 10–25 días adicionales'}],docs:['Commercial Invoice','Packing List','IEC Number','Certificado de origen','Registro FSSAI (alimentos)']},
+  CN:{z:4,r:false,restr:[{i:'📦',t:'<strong>De minimis:</strong> > CNY 50 genera aranceles. Límite personal CNY 5,000/día'},{i:'🚫',t:'<strong>Prohibido:</strong> Material político sensible, ciertas publicaciones, VPN equipment'},{i:'💊',t:'<strong>NMPA:</strong> Medicamentos requieren licencia de importación estricta'},{i:'📋',t:'<strong>CIPA:</strong> Número de registro aduanal de empresa obligatorio'},{i:'⏱️',t:'<strong>Aduana:</strong> Puede demorar 7–20 días adicionales por controles'}],docs:['商业发票 (Commercial Invoice)','装箱单 (Packing List)','CIPA Number','CIQ Certificate','NMPA License']},
+  JP:{z:4,r:false,restr:[{i:'🚫',t:'<strong>Prohibido:</strong> Narcóticos, armas, material obsceno, réplicas de marcas'},{i:'💊',t:'<strong>Yakuji-ho:</strong> Ley Farmacéutica muy estricta; cosméticos con ingredientes limitados'},{i:'📦',t:'<strong>De minimis:</strong> Libre de impuestos para valor < ¥10,000'}],docs:['インボイス (Commercial Invoice)','Packing List','内容品申告書 (Declaración)','厚生労働省許可 (alimentos/medicamentos)']},
+  KR:{z:4,r:false,restr:[{i:'💰',t:'<strong>Franquicia:</strong> USD $150 libre de impuestos. > $150 paga IVA 10% + aranceles'},{i:'🚫',t:'<strong>Prohibido:</strong> Material que amenace al Estado, pornografía, réplicas marcas'},{i:'📋',t:'<strong>사업자등록번호:</strong> Número de registro empresarial para importadores'}],docs:['상업송장 (Commercial Invoice)','포장명세서 (Packing List)','사업자등록번호','Certificado MFDS (si aplica)']},
+  SG:{z:4,r:false,restr:[{i:'📦',t:'<strong>GST 9%:</strong> Para importaciones > SGD $400'},{i:'🚫',t:'<strong>Prohibido clásico:</strong> Chicle masticable (venta prohibida), armas, drones sin CAAS'},{i:'📋',t:'<strong>UEN:</strong> Unique Entity Number para empresas'}],docs:['Commercial Invoice','Packing List','UEN (empresa)','TradeNet Declaration Singapore']},
+  AU:{z:5,r:false,restr:[{i:'🌿',t:'<strong>BIOSECURITY:</strong> Controles biológicos más estrictos del mundo (DAWE/ABF)'},{i:'🚫',t:'<strong>Prohibido:</strong> Madera sin tratar, tierra, semillas no declaradas, ciertos alimentos'},{i:'📦',t:'<strong>GST 10%:</strong> Para importaciones > AUD $1,000'},{i:'💊',t:'<strong>TGA:</strong> Medicamentos y dispositivos médicos regulados por Therapeutic Goods'},{i:'📋',t:'<strong>ABN:</strong> Australian Business Number para importadores comerciales'}],docs:['Commercial Invoice','Packing List','DAWE Biosecurity Declaration','Phytosanitary Certificate','ABN (comercial)']},
+  NZ:{z:5,r:false,restr:[{i:'🌿',t:'<strong>MPI:</strong> Controles bioseguridad muy estrictos; declaración obligatoria'},{i:'🚫',t:'<strong>Prohibido:</strong> Tierra, frutas frescas, carnes sin certificar, madera sin tratar'},{i:'📦',t:'<strong>GST 15%:</strong> Para importaciones > NZD $1,000'},{i:'📋',t:'<strong>NZBN:</strong> New Zealand Business Number para importadores comerciales'}],docs:['Commercial Invoice','Packing List','MPI Biosecurity Declaration','NZBN (comercial)']},
+  ZA:{z:5,r:false,restr:[{i:'💰',t:'<strong>VAT 15%:</strong> + aranceles de importación según clasificación'},{i:'🌿',t:'<strong>DALRRD:</strong> Productos de origen vegetal y animal requieren permiso'},{i:'📋',t:'<strong>VAT/SARS:</strong> Número de registro IVA sudafricano para comercial'}],docs:['Commercial Invoice','Packing List','VAT Number SA','Permiso DALRRD (agropecuarios)']},
+  NG:{z:5,r:false,restr:[{i:'💰',t:'<strong>Import Duty:</strong> 5-35% + VAT 7.5% para importaciones'},{i:'🚫',t:'<strong>Prohibido:</strong> Armas, drogas, cigarrillos (alta tarifa), muchos alimentos frescos'},{i:'📋',t:'<strong>TIN:</strong> Tax Identification Number de Nigeria'},{i:'⏱️',t:'<strong>NCS:</strong> Nigerian Customs puede tomar 15–30 días; agente local recomendado'}],docs:['Commercial Invoice','Packing List','TIN nigeriano','SON Certificate (manufactura)','NAFDAC Registration']},
+  EG:{z:4,r:false,restr:[{i:'💰',t:'<strong>Aduana:</strong> Aranceles entre 5-40% + VAT 14% para importaciones'},{i:'🚫',t:'<strong>Prohibido:</strong> Material que ofenda la moral islámica, armas, drones'},{i:'⏱️',t:'<strong>Aduana:</strong> Puede tomar 10–30 días adicionales'}],docs:['Commercial Invoice árabe/inglés','Packing List','Tax Registration Number','Certificado MAQR']},
+  MA:{z:4,r:false,restr:[{i:'💰',t:'<strong>TVA 20%:</strong> + droits de douane según clasificación SA'},{i:'📋',t:'<strong>ICE:</strong> Identifiant Commun de l\'Entreprise para comercial'}],docs:['Facture Commerciale','Packing List','ICE du destinataire','Certificat ONSSA']},
+};
+
+/* ══════════════════════════════════════
+   ESTADO GLOBAL
+══════════════════════════════════════ */
+let allCountries = [];
+let selCountry   = null;
+let selCajaIdx   = 0;
+let lastQuote    = null;
+let dropOpen     = false;
+let curCurrency  = 'PEN';
+let fxRate       = 3.75;
+
+/* ══════════════════════════════════════
+   LOGO UPLOAD
+══════════════════════════════════════ */
+function uploadLogo(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('logoImg');
+    const txt = document.getElementById('logoText');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    txt.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ══════════════════════════════════════
+   CAJAS — BUILD UI
+══════════════════════════════════════ */
+function getBoxSVG(c) {
+  if (c.tipo === 'sobre') {
+    // Envelope SVG
+    return `<svg viewBox="0 0 52 38" width="44" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="50" height="36" rx="3" fill="#FFF9D0" stroke="#D40511" stroke-width="2"/>
+      <polyline points="1,1 26,22 51,1" fill="none" stroke="#D40511" stroke-width="2"/>
+    </svg>`;
+  }
+  // Box SVG — size varies by talla
+  const sizes = { xs:{w:28,h:22,d:8}, s:{w:32,h:26,d:10}, m:{w:36,h:30,d:13}, l:{w:38,h:34,d:16}, xl:{w:40,h:36,d:18}, xxl:{w:42,h:38,d:20}, xxxl:{w:44,h:40,d:22} };
+  const s = sizes[c.talla] || sizes.m;
+  const W=s.w, H=s.h, D=s.d;
+  // Isometric-ish box
+  const x0=D, y0=0, x1=x0+W, y1=y0;
+  const x2=x1, y2=y1+H, x3=x0, y3=y2;
+  // top face
+  const tx0=x0, ty0=y0, tx1=x1, ty1=y0, tx2=x1+D, ty2=y0-D/2, tx3=x0+D, ty3=ty2;
+  // right face
+  const rx0=x1, ry0=y0, rx1=x1+D, ry1=y0-D/2, rx2=x1+D, ry2=y2-D/2, rx3=x1, ry3=y2;
+  const totalW = W+D+4, totalH = H+D/2+4;
+  return `<svg viewBox="-2 ${-D/2-2} ${totalW} ${totalH}" width="44" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="${tx0},${ty0} ${tx1},${ty1} ${tx2},${ty2} ${tx3},${ty3}" fill="#FFE040" stroke="#D40511" stroke-width="1.5"/>
+    <polygon points="${rx0},${ry0} ${rx1},${ry1} ${rx2},${ry2} ${rx3},${ry3}" fill="#FFCC00" stroke="#D40511" stroke-width="1.5"/>
+    <rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#FFF9D0" stroke="#D40511" stroke-width="1.5"/>
+    <line x1="${x0}" y1="${y0+H/2}" x2="${x1}" y2="${y0+H/2}" stroke="#D40511" stroke-width="1" stroke-dasharray="3,2" opacity="0.4"/>
+  </svg>`;
+}
+
+function buildBoxGrid() {
+  const grid = document.getElementById('boxGrid');
+  grid.innerHTML = CAJAS.map((c, i) => `
+    <div class="bpreset ${i===0?'active':''}" onclick="pickBox(${i})">
+      <span class="bicon">${getBoxSVG(c)}</span>
+      <span class="bname">${c.nombre}</span>
+      <span class="bdims">${c.tipo==='sobre'?`${c.l}×${c.a}cm`:`${c.l}×${c.a}×${c.h}cm`}</span>
+      <span class="bmax">Máx ${c.max}kg</span>
+    </div>`).join('');
+  calcVol();
+}
+
+function pickBox(idx) {
+  selCajaIdx = idx;
+  document.querySelectorAll('.bpreset').forEach((b,i) => b.classList.toggle('active', i===idx));
+  calcVol();
+  // Auto-suggest caja según peso real
+}
+
+function calcVol() {
+  const caja = CAJAS[selCajaIdx];
+  const vol = (caja.l * caja.a * caja.h) / 5000;
+  document.getElementById('wVol').value = vol.toFixed(2);
+}
+
+/* ══════════════════════════════════════
+   AUTO-AJUSTE DE CAJA SEGÚN PESO
+══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('wReal').addEventListener('input', function() {
+    const pesoR = parseFloat(this.value) || 0;
+    // Auto-select smallest caja que aguante el peso
+    const suggested = CAJAS.findIndex(c => c.max >= pesoR);
+    if (suggested >= 0 && suggested !== selCajaIdx) {
+      pickBox(suggested);
+    }
+  });
+});
+
+/* ══════════════════════════════════════
+   TIPO DE CAMBIO
+══════════════════════════════════════ */
+async function fetchFxRate() {
+  try {
+    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    if (!r.ok) throw new Error('err');
+    const d = await r.json();
+    if (d.rates?.PEN) {
+      fxRate = d.rates.PEN;
+      document.getElementById('fxRateDisplay').textContent = `1 USD = S/ ${fxRate.toFixed(3)}`;
+      document.getElementById('tcHeader').textContent = `S/ ${fxRate.toFixed(2)}`;
+    }
+  } catch(e) {
+    document.getElementById('fxRateDisplay').textContent = `1 USD ≈ S/ ${fxRate.toFixed(2)} (ref.)`;
+    document.getElementById('tcHeader').textContent = `S/ ${fxRate.toFixed(2)}`;
+  }
+}
+
+/* ══════════════════════════════════════
+   MONEDA
+══════════════════════════════════════ */
+function setCurrency(c) {
+  curCurrency = c;
+  document.getElementById('btnUSD').classList.toggle('active', c==='USD');
+  document.getElementById('btnPEN').classList.toggle('active', c==='PEN');
+  if (lastQuote) updateTotalsDisplay(lastQuote.totalUSD);
+}
+
+function updateTotalsDisplay(totalUSD) {
+  const totalPEN = totalUSD * fxRate;
+  if (curCurrency === 'PEN') {
+    document.getElementById('qTotLbl').textContent  = 'Total Estimado';
+    document.getElementById('qTotSub').textContent  = 'Soles Peruanos (S/)';
+    document.getElementById('qTot').textContent     = `S/ ${totalPEN.toFixed(2)}`;
+    document.getElementById('qTot2Lbl').textContent = 'También equivale a';
+    document.getElementById('qTot2Sub').textContent = 'Dólares Americanos (USD)';
+    document.getElementById('qTot2').textContent    = `$${totalUSD.toFixed(2)}`;
+  } else {
+    document.getElementById('qTotLbl').textContent  = 'Total Estimado';
+    document.getElementById('qTotSub').textContent  = 'Dólares Americanos (USD)';
+    document.getElementById('qTot').textContent     = `$${totalUSD.toFixed(2)}`;
+    document.getElementById('qTot2Lbl').textContent = 'También equivale a';
+    document.getElementById('qTot2Sub').textContent = 'Soles Peruanos (S/)';
+    document.getElementById('qTot2').textContent    = `S/ ${totalPEN.toFixed(2)}`;
+  }
+}
+
+/* ══════════════════════════════════════
+   PAÍSES — LOAD
+══════════════════════════════════════ */
+async function loadCountries() {
+  try {
+    const r = await fetch('https://restcountries.com/v3.1/all?fields=name,cca2,flags,flag,translations');
+    if (!r.ok) throw new Error('API error');
+    const data = await r.json();
+    allCountries = data
+      .map(c => ({
+        cca2: c.cca2,
+        name: c.name?.common || c.cca2,
+        nameES: c.translations?.spa?.common || c.name?.common || c.cca2,
+        flag: c.flags?.svg || c.flags?.png || '',
+        emoji: c.flag || ''
+      }))
+      .sort((a,b) => a.nameES.localeCompare(b.nameES,'es'));
+    buildCountryUI();
+  } catch(e) {
+    document.getElementById('cSelectorWrap').innerHTML = `
+      <div class="cs-error-msg">⚠️ No se pudo cargar la lista de países. Verifica tu conexión.
+        <button class="retry-btn" onclick="loadCountries()">↻ Reintentar</button>
+      </div>`;
+  }
+}
+
+function buildCountryUI() {
+  document.getElementById('cSelectorWrap').innerHTML = `
+    <div class="cs-wrap" id="csWrap">
+      <div class="cs-selected" id="csTrigger" onclick="toggleDrop()">
+        <span class="cs-flag-emoji" id="csFlagEmoji" style="display:none"></span>
+        <img id="csFlagImg" class="cs-flag-img" src="" style="display:none" alt="">
+        <span style="font-size:20px" id="csGlobe">🌍</span>
+        <span class="cs-placeholder" id="csPlaceholder">Selecciona el país de destino…</span>
+        <span class="cs-country-name" id="csName" style="display:none"></span>
+        <span class="cs-chevron" id="csChevron">▾</span>
+      </div>
+      <div class="cs-dropdown" id="csDrop">
+        <div class="cs-search-box">
+          <span class="cs-search-icon">🔍</span>
+          <input class="cs-search-input" id="csSearch" placeholder="Escribe para buscar cualquier país…" oninput="filterList(this.value)" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="cs-list" id="csList"></div>
+      </div>
+    </div>`;
+  renderList(allCountries);
+  document.addEventListener('click', e => {
+    const w = document.getElementById('csWrap');
+    if (w && !w.contains(e.target)) closeDrop();
+  });
+}
+
+function renderList(list) {
+  const el = document.getElementById('csList');
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">No se encontraron países</div>';
+    return;
+  }
+  const zoneNames = ['—','Zona 1','Zona 2','Zona 3','Zona 4','Zona 5'];
+  el.innerHTML = list.map(c => {
+    const d = RESTR[c.cca2];
+    const z = d ? d.z : 3;
+    const zoneTxt = z === 0 ? '🏠 Origen' : (zoneNames[z] || '');
+    return `
+    <div class="cs-item ${selCountry?.cca2===c.cca2?'active':''}"
+      onclick="selectCountry('${c.cca2}','${c.nameES.replace(/'/g,"&#39;")}','${(c.flag||'').replace(/'/g,"&#39;")}','${c.emoji}')">
+      ${c.flag
+        ? `<img class="cs-flag-img" src="${c.flag}" alt="${c.cca2}" onerror="this.style.display='none'">`
+        : `<span style="font-size:18px">${c.emoji}</span>`}
+      <span class="cs-item-name">${c.nameES}</span>
+      ${zoneTxt ? `<span class="cs-item-zone">${zoneTxt}</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function filterList(q) {
+  const f = q.toLowerCase().trim();
+  if (!f) { renderList(allCountries); return; }
+  renderList(allCountries.filter(c =>
+    c.nameES.toLowerCase().includes(f) ||
+    c.name.toLowerCase().includes(f) ||
+    c.cca2.toLowerCase() === f
+  ));
+}
+
+function toggleDrop() {
+  dropOpen = !dropOpen;
+  const d = document.getElementById('csDrop');
+  const ch = document.getElementById('csChevron');
+  if (d) d.classList.toggle('open', dropOpen);
+  if (ch) ch.classList.toggle('open', dropOpen);
+  if (dropOpen) {
+    const s = document.getElementById('csSearch');
+    if (s) { s.value=''; renderList(allCountries); setTimeout(()=>s.focus(),50); }
+  }
+}
+
+function closeDrop() {
+  dropOpen = false;
+  document.getElementById('csDrop')?.classList.remove('open');
+  document.getElementById('csChevron')?.classList.remove('open');
+}
+
+function selectCountry(cca2, name, flag, emoji) {
+  selCountry = {cca2, name, flag, emoji};
+  closeDrop();
+  const globe = document.getElementById('csGlobe');
+  const ph    = document.getElementById('csPlaceholder');
+  const nm    = document.getElementById('csName');
+  const fi    = document.getElementById('csFlagImg');
+  const fe    = document.getElementById('csFlagEmoji');
+  if (globe) globe.style.display='none';
+  if (ph) ph.style.display='none';
+  if (nm) { nm.textContent=name; nm.style.display='block'; }
+  if (flag) {
+    if (fi) { fi.src=flag; fi.style.display='block'; fi.onerror=()=>{ fi.style.display='none'; if(fe){fe.textContent=emoji;fe.style.display='inline';} }; }
+    if (fe) fe.style.display='none';
+  } else if (emoji) {
+    if (fi) fi.style.display='none';
+    if (fe) { fe.textContent=emoji; fe.style.display='inline'; }
+  }
+  showRestrictions(cca2, name, flag, emoji);
+}
+
+/* ══════════════════════════════════════
+   RESTRICCIONES
+══════════════════════════════════════ */
+function showRestrictions(cca2, name, flag, emoji) {
+  const data = RESTR[cca2] || getDefault();
+  const zone = data.z || 3;
+  const isRemote = data.r || false;
+  const zoneName = ['País Origen','Zona 1 – Cercana','Zona 2 – Media','Zona 3 – Sudamérica/Europa','Zona 4 – Asia/Oriente','Zona 5 – Oceanía/África'];
+  const flagHtml = flag
+    ? `<img class="restr-flag-img" src="${flag}" alt="${cca2}" onerror="this.style.display='none'">`
+    : `<span style="font-size:32px">${emoji}</span>`;
+
+  let html = `
+    <div class="restr-header">
+      ${flagHtml}
+      <div>
+        <div class="restr-country-name">${name}</div>
+        <div class="restr-zone-info">
+          <span class="zbadge">${zoneName[zone] || 'Zona '+zone}</span>
+          ${isRemote ? '<span class="zbadge remote">⚠️ Área Remota</span>' : ''}
+          ${data.limited ? '<span class="zbadge limited">🚫 Servicio Limitado</span>' : ''}
+        </div>
+      </div>
+    </div>`;
+  const restr = data.restr || getDefault().restr;
+  restr.forEach(r => {
+    html += `<div class="ritem"><span class="rico">${r.i}</span><span class="rtxt">${r.t}</span></div>`;
+  });
+  document.getElementById('rBody').innerHTML = html;
+}
+
+function getDefault() {
+  return {z:3,r:false,restr:[
+    {i:'📦',t:'<strong>Peso máximo DHL:</strong> 70 kg por paquete'},
+    {i:'🚫',t:'<strong>Prohibido universal:</strong> Armas, explosivos, drogas ilícitas, material peligroso'},
+    {i:'💰',t:'<strong>Aranceles:</strong> Se aplican impuestos según normativa local de importación'},
+    {i:'📋',t:'<strong>Documentos obligatorios:</strong> Factura comercial + Packing List'},
+    {i:'🌿',t:'<strong>Productos agropecuarios:</strong> Requieren documentación fitosanitaria'},
+    {i:'🔋',t:'<strong>Baterías litio:</strong> Declaración especial IATA requerida'},
+  ],docs:['Factura Comercial','Packing List','Declaración de contenido','Documentos aduaneros locales']};
+}
+
+/* ══════════════════════════════════════
+   CALCULAR COTIZACIÓN (lógica archivo 2)
+══════════════════════════════════════ */
+function calcQuote() {
+  if (!selCountry) { alert('⚠️ Por favor selecciona primero el país de destino.'); return; }
+  const data = RESTR[selCountry.cca2] || getDefault();
+  if (data.z === 0) { alert('🏠 Perú es el país de origen. Selecciona un destino diferente.'); return; }
+
+  const pesoR = parseFloat(document.getElementById('wReal').value) || 0.1;
+  const pesoV = parseFloat(document.getElementById('wVol').value)  || 0;
+  const caja  = CAJAS[selCajaIdx];
+
+  // Peso tasable = mayor entre real y volumétrico, redondeado hacia arriba a 0.5
+  let pesoTasable = Math.max(pesoR, pesoV, 0.5);
+  pesoTasable = Math.ceil(pesoTasable * 2) / 2;
+  if (pesoTasable > 30) pesoTasable = 30;
+
+  // Zona tarifa
+  const zoneDHL    = data.z || 3;
+  const zonaTarifa = ZONE_MAP[zoneDHL] || 3;
+
+  // Lookup tarifa
+  const rangos  = Object.keys(TARIFAS).map(Number).sort((a,b)=>a-b);
+  const lookupK = rangos.find(r => r >= pesoTasable) || 30;
+  const baseUSD = TARIFAS[lookupK][zonaTarifa];
+
+  // Fuel + IGV (sin seguro)
+  const fuelUSD  = baseUSD * FUEL;
+  const subtotal = baseUSD * (1 + FUEL);
+  const igvUSD   = subtotal * IGV;
+  const totalUSD = subtotal + igvUSD;
+
+  // Tiempo
+  const tiempo = TIEMPOS[zonaTarifa] || '1–4 días hábiles';
+
+  // Mostrar en UI
+  document.getElementById('qRoute').textContent  = `🇵🇪 Perú → ${selCountry.name}`;
+  document.getElementById('qW').textContent      = `${pesoTasable.toFixed(1)} kg (real ${pesoR.toFixed(1)} kg · vol ${pesoV.toFixed(2)} kg)`;
+  document.getElementById('qD').textContent      = `${caja.nombre}: ${caja.l}×${caja.a}×${caja.h} cm`;
+  document.getElementById('qT').textContent      = tiempo;
+  document.getElementById('qB').textContent      = `$${baseUSD.toFixed(2)}`;
+  document.getElementById('qF').textContent      = `$${fuelUSD.toFixed(2)}`;
+  document.getElementById('qIgv').textContent    = `$${igvUSD.toFixed(2)}`;
+  document.getElementById('qCard').classList.add('show');
+
+  updateTotalsDisplay(totalUSD);
+
+  const docs = data.docs || getDefault().docs;
+  document.getElementById('docsList').innerHTML = docs.map(d => `<div class="doc-item"><div class="ddot"></div>${d}</div>`).join('');
+  document.getElementById('docsCard').style.display = 'block';
+
+  lastQuote = {
+    name:selCountry.name, flag:selCountry.flag, emoji:selCountry.emoji, cca2:selCountry.cca2,
+    zoneDHL, zonaTarifa, isRemote:data.r,
+    pesoR, pesoV, pesoTasable, caja,
+    baseUSD, fuelUSD, igvUSD, totalUSD, tiempo,
+    restr:data.restr||getDefault().restr, docs
+  };
+
+  document.getElementById('qCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ══════════════════════════════════════
+   PROFORMA
+══════════════════════════════════════ */
+function openPF() {
+  if (!lastQuote) return;
+  const q   = lastQuote;
+  const num = 'PF-' + Date.now().toString().slice(-8);
+  const date = new Date().toLocaleDateString('es-PE',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('pfNum').textContent  = num;
+  document.getElementById('pfDate').textContent = date;
+
+  const flagHtml = q.flag
+    ? `<img src="${q.flag}" style="width:32px;height:21px;border-radius:3px;object-fit:cover;vertical-align:middle;margin-right:7px" alt="">`
+    : `<span style="font-size:22px;margin-right:6px">${q.emoji}</span>`;
+
+  const restrHtml = q.restr.map(r=>`<div class="pf-ri"><span>${r.i}</span><span>${r.t.replace(/<[^>]+>/g,'')}</span></div>`).join('');
+  const docsHtml  = q.docs.map(d=>`<div class="pf-ri"><span>📄</span><span>${d}</span></div>`).join('');
+  const zonaTxtMap = {1:'Zona 1 – Sudamérica cercana',2:'Zona 2 – EEUU/México/Canadá',3:'Zona 3 – Europa',4:'Zona 4 – Asia/Oriente Medio',5:'Zona 5 – Oceanía/África'};
+
+  document.getElementById('pfBody').innerHTML = `
+    <div class="pf-2col">
+      <div>
+        <div class="pf-sec-title">Datos del Remitente</div>
+        <div class="pf-field"><div class="pf-flbl">País de Origen</div><div class="pf-fval">🇵🇪 Perú</div></div>
+        <div class="pf-field"><div class="pf-flbl">Servicio DHL</div><div class="pf-fval">Express Worldwide</div></div>
+        <div class="pf-field"><div class="pf-flbl">Tiempo Estimado</div><div class="pf-fval">${q.tiempo}</div></div>
+      </div>
+      <div>
+        <div class="pf-sec-title">Datos del Destinatario</div>
+        <div class="pf-field"><div class="pf-flbl">País de Destino</div><div class="pf-fval">${flagHtml}${q.name}</div></div>
+        <div class="pf-field"><div class="pf-flbl">Zona Tarifaria</div><div class="pf-fval">${zonaTxtMap[q.zonaTarifa]||'Zona '+q.zonaTarifa}</div></div>
+        <div class="pf-field"><div class="pf-flbl">Área Remota</div><div class="pf-fval">${q.isRemote?'✓ Sí':'✗ No'}</div></div>
+      </div>
+    </div>
+    <div class="pf-sec-title">Detalles del Paquete</div>
+    <table class="pf-table" style="margin-bottom:22px">
+      <thead><tr><th>Descripción</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Caja seleccionada</td><td>${q.caja.nombre} (${q.caja.l}×${q.caja.a}×${q.caja.h} cm)</td></tr>
+        <tr><td>Peso real ingresado</td><td>${q.pesoR.toFixed(2)} kg</td></tr>
+        <tr><td>Peso volumétrico calculado</td><td>${q.pesoV.toFixed(2)} kg</td></tr>
+        <tr><td><strong>Peso tasable (cobrado)</strong></td><td><strong>${q.pesoTasable.toFixed(1)} kg</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pf-sec-title">Desglose de Costos (USD)</div>
+    <table class="pf-table" style="margin-bottom:22px">
+      <thead><tr><th>Concepto</th><th>Monto USD</th></tr></thead>
+      <tbody>
+        <tr><td>Tarifa base DHL (${q.pesoTasable.toFixed(1)} kg · ${zonaTxtMap[q.zonaTarifa]||'Zona '+q.zonaTarifa})</td><td>$${q.baseUSD.toFixed(2)}</td></tr>
+        <tr><td>Recargo combustible (22.75%)</td><td>$${q.fuelUSD.toFixed(2)}</td></tr>
+        <tr><td>IGV 18%</td><td>$${q.igvUSD.toFixed(2)}</td></tr>
+      </tbody>
+    </table>
+    <div class="pf-total-block">
+      <div>
+        <div class="pf-total-lbl-text">Total Estimado del Envío</div>
+        <div class="pf-total-note">Aranceles e impuestos del destino NO incluidos</div>
+      </div>
+      <div>
+        <div class="pf-total-amount">$${q.totalUSD.toFixed(2)} USD</div>
+        <div style="font-size:14px;font-weight:700;color:var(--dark2);margin-top:4px">S/ ${(q.totalUSD*fxRate).toFixed(2)} PEN</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">T/C ref: 1 USD = S/ ${fxRate.toFixed(3)}</div>
+      </div>
+    </div>
+    <div class="pf-restr-box">
+      <div class="pf-restr-title">⚠️ Restricciones Aduaneras — ${q.name}</div>
+      ${restrHtml}
+    </div>
+    <div class="pf-restr-box green">
+      <div class="pf-restr-title">📋 Documentos Requeridos para el Envío</div>
+      ${docsHtml}
+    </div>
+    <div class="pf-disclaimer">
+      <strong>Aviso Legal:</strong> Esta proforma es una estimación informativa generada automáticamente y <strong>no constituye una cotización oficial de DHL Express</strong>. Las tarifas finales pueden variar. Los aranceles, impuestos de importación e inspecciones aduaneras en el país de destino son responsabilidad del destinatario y <strong>no están incluidos</strong>. Fecha: ${date} · N° ${num}
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closePF() { document.getElementById('overlay').classList.remove('open'); }
+function bgClose(e) { if (e.target===document.getElementById('overlay')) closePF(); }
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+buildBoxGrid();
+loadCountries();
+fetchFxRate();
+</script>
+</body>
+</html>
